@@ -1,0 +1,91 @@
+<Carrito>:
+    # Regla para la clase Carrito: Define el dibujo del carrito como un rectángulo negro.
+    # Propósito: Renderiza visualmente el carrito en la pantalla.
+    canvas:
+        Color:
+            rgba: 0, 0, 0, 1  # Negro opaco
+        Rectangle:
+            pos: self.pos  # Posición del rectángulo sigue la del widget
+            size: self.size  # Tamaño del rectángulo sigue la del widget
+
+<Objeto>:
+    # Regla para la clase Objeto: Define el dibujo del objeto como un rectángulo rojo.
+    # Propósito: Renderiza visualmente los objetos cayendo en la pantalla.
+    canvas:
+        Color:
+            rgba: 1, 0, 0, 1  # Rojo
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+<Juego>:
+    # Regla para la clase Juego: Define el layout principal, fondo, instancias de widgets y etiquetas.
+    # Propósito: Organiza la UI del juego, incluyendo fondo blanco, objetos, carrito y textos de puntuación/vidas/mensajes.
+    # Referencias a los widgets para acceso desde Python
+    objeto: objeto
+    carrito: carrito
+    label_puntos: label_puntos
+    label_vidas: label_vidas
+    mensaje_fin: mensaje_fin
+    mensaje_perdida: mensaje_perdida
+
+    # Dibujar fondo blanco antes de otros elementos
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 1  # Blanco
+        Rectangle:
+            size: self.size  # Tamaño del fondo igual al del widget
+            pos: self.pos  # Posición del fondo
+
+    # Instancia del objeto cayendo
+    Objeto:
+        id: objeto
+        center: self.center  # Inicialmente centrado (se reposiciona en código)
+
+    # Instancia del carrito
+    Carrito:
+        id: carrito
+        x: self.width / 2 - self.width / 2  # Inicialmente centrado horizontal (se ajusta en código)
+        y: 50  # Posición vertical fija cerca del fondo
+
+    # Etiqueta para mostrar la puntuación
+    Label:
+        id: label_puntos
+        text: "PUNTOS: " + str(root.score)  # Texto ligado a la puntuación (binding automático)
+        font_size: '24sp'  # Tamaño de fuente
+        color: 0, 0, 0, 1  # Negro
+        pos: 0, 500  # Posición fija: arriba
+        size: 400, 60  # Tamaño fijo
+
+    # Etiqueta para mostrar las vidas
+    Label:
+        id: label_vidas
+        text: "VIDAS: " + str(root.lives)  # Texto ligado a las vidas (binding automático)
+        font_size: '24sp'
+        color: 0, 0, 0, 1
+        pos: 0, 450  # Posición fija: abajo de puntos
+        size: 400, 60
+
+    # Etiqueta para mensaje de fin del juego (victoria)
+    Label:
+        id: mensaje_fin
+        text: ""  # Texto vacío al inicio, se actualiza en código
+        font_size: '24sp'
+        color: 0, 0, 0, 1
+        pos: 0, 200  # Posición fija: centro vertical
+        size: 400, 100
+        text_size: 400, None  # Limitar ancho del texto
+        halign: 'center'  # Centrar horizontalmente
+        valign: 'middle'  # Centrar verticalmente
+
+    # Etiqueta para mensaje de pérdida del juego
+    Label:
+        id: mensaje_perdida
+        text: ""  # Texto vacío al inicio, se actualiza en código
+        font_size: '24sp'
+        color: 0, 0, 0, 1
+        pos: 0, 150  # Posición fija: abajo del mensaje de fin
+        size: 400, 100
+        text_size: 400, None
+        halign: 'center'
+        valign: 'middle'
